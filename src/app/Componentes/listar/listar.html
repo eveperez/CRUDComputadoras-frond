@@ -1,0 +1,50 @@
+<div class="container py-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white text-center border-0">
+            <h3 class="fw-semibold mb-0"> COMPUTADORAS </h3>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th> ID </th>
+                            <th> MARCA </th>
+                            <th> MODELO </th>
+                            <th> RAM </th>
+                            <th> PRECIO </th>
+                            <th> ACCIONES </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (compu of computadoras; track compu.id) {
+                        <tr>
+                            <td> {{compu.id}} </td>
+                            <td class="fw-medium"> {{compu.marca}} </td>
+                            <td> {{compu.modelo}} </td>
+                            <td> {{compu.ram}} </td>
+                            <td> {{compu.precio | currency:'MXN':'symbol':'1.2-2'}} </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-warning me-2" (click)="editar(compu)">
+                                    EDITAR
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger" (click)="eliminar(compu)">
+                                    ELIMINAR
+                                </button>
+                            </td>
+                        </tr>
+                        }@empty {
+                        <tr>
+                            <td class="text-center text-muted py-4" colspan="6">
+                                No existen computadoras registradas.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
